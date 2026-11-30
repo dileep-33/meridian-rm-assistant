@@ -1,0 +1,6 @@
+[
+  {"id": "RAG-EVAL-01", "question": "What balance or payroll deposit waives the 15.00 monthly checking maintenance fee?", "expected_doc_id": "POL-ACCOUNT-01"},
+  {"id": "RAG-EVAL-02", "question": "After how many months of inactivity is an account marked dormant and how are accounts closed?", "expected_doc_id": "POL-ACCOUNT-02"},
+  {"id": "RAG-EVAL-03", "question": "What savings balance qualifies for the 3.40 percent premier annual interest tier?", "expected_doc_id": "POL-ACCOUNT-03"},
+  {"id": "RAG-EVAL-04", "question": "Does a checking account with 2365.00 qualify for a monthly fee waiver?", "expected_doc_id": "POL-ACCOUNT-01"}
+]

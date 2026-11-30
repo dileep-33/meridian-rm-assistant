@@ -1,0 +1,37 @@
+services:
+  mcp:
+    build: ./mcp
+    ports:
+      - "8081:8081"
+    environment:
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+
+  orchestrator:
+    build:
+      context: .
+      dockerfile: orchestrator-service/Dockerfile
+    environment:
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      OPENROUTER_BASE_URL: ${OPENROUTER_BASE_URL:-}
+      ORCH_LLM_MODEL: ${ORCH_LLM_MODEL:-}
+      POLICY_INDEXED_AT: ${POLICY_INDEXED_AT:-}
+      POLICY_MAX_STALENESS_SECONDS: ${POLICY_MAX_STALENESS_SECONDS:-}
+      MCP_URL: http://mcp:8081/mcp
+    depends_on:
+      - mcp
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "8080:8080"
+    environment:
+      GATEWAY_AUTH_TOKEN: ${GATEWAY_AUTH_TOKEN}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      GATEWAY_AUDITOR_TOKEN: ${GATEWAY_AUDITOR_TOKEN}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      ORCHESTRATOR_URL: http://orchestrator:8090
+      MCP_URL: http://mcp:8081/mcp
+    depends_on:
+      - orchestrator
+

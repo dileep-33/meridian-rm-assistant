@@ -1,0 +1,10 @@
+---
+doc_id: POL-ACCOUNT-02
+title: Account Dormancy and Branch Closure Procedure
+status: published
+---
+A retail checking or savings account with zero customer-initiated debit or credit activity for 18 consecutive months is classified as dormant.
+
+Dormant accounts continue to accrue applicable savings interest, remain protected against automated outgoing transfers, and require verified customer identity refresh before reactivation.
+
+Account closure, fee reversal, and dormancy reactivation are write operations governed by Meridian's dual-control branch workflow. Relationship Manager AI tools are strictly read-only and must never close an account or waive a fee directly.
